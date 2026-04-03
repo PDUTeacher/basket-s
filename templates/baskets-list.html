@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+
+{% block nav %}
+<ul class="row justify-content-md-center text-center">
+    {% if session.user_name %}
+    <li class="col-6 col-md-3 col-lg-2" ><a href="/basket/{{session.user_id}}">Мій кошик</a></li>
+    <li class="col-6 col-md-3 col-lg-2"><a href="/logout">Вихід</a></li>
+    {% else %}
+    <li class="col-2"><a href="/login">Вхід</a></li>
+    {% endif %}
+</ul>
+{% endblock %}
+
+{% block main %}
+<div class="basket-list">
+    <h1 class="text-center">Кошик</h1>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4 row-cols-xxl-5 gy-3 gx-4">
+        <!--CARDS-->
+        {% for item in user_list_points %}
+        <div class="col">
+            <a class="card-user" href="/basket/{{ item.id }}">
+                <div class="p-4">
+                    <div class="card-user-image">
+                        <img src="{{ url_for('static', filename='images/user/') }}u-{{ item.id }}.png" alt="{{ item.name }}">
+                    </div>
+                    <h3>{{ item.name }}</h3>
+                    {% if item.role == 1 %}
+                    <div>
+                        <h6>Бос</h6>
+                        <h4>
+                            {% for p in item.points %}
+                            <span class="badge text-bg-secondary">{{ p }}</span>
+                            {% endfor %}
+                        </h4>
+                    </div>
+                    {% else %}
+                    <div>
+                        <h6>Бали</h6>
+                        <h4>
+                            {% for p in item.points %}
+                            <span class="badge text-bg-secondary {{ css_bd_points[loop.index0] }}">{{ p }}</span>
+                            {% endfor %}
+                        </h4>
+                    </div>
+                    {% endif %}
+                </div>
+            </a>
+            {% if session.user_role == 1 %}
+            <div class="card-user-options">
+                <button data-id-add="{{item.id}}" type="button" class="btn btn-secondary">+</button>
+                <button data-id-remove="{{item.id}}" type="button" class="btn btn-secondary">-</button>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+<div class="body-bg-image body-bg-image-winter-{{ bg_image_index }}"></div>
+{% endblock %}

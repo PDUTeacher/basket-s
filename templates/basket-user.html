@@ -1,0 +1,133 @@
+{#
+user=[id username email role description]
+basket=[id user_id points points_spent description]
+all_goods=[id name image description price]
+basket_goods=[id basket_id goods_id]
+#}
+
+{% extends "layout.html" %}
+
+{% block nav %}
+<ul class="row text-center">
+    <li class="col"><a href="/">На головну</a></li>
+</ul>
+{% endblock %}
+
+{% block main %}
+<div class="row basket-user mt-4" data-user-id="{{user.id}}" data-basket-id="{{basket.id}}">
+    <!-- Top card -->
+    <div class="col-12 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h3>{{ user.username }}</h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-xs-5 col-sm-4 col-lg-3 col-xl-2 mb-5">
+                        <img class="img-fluid" src="{{ url_for('static', filename='images/user/') }}u-{{ user.id }}.png"
+                            alt="{{ user.id }}">
+                    </div>
+                    <div class="col-xs-7 col-sm-8 col-lg-9 col-xl-10">
+                        <div class="row">
+                            <div class="col-md-12 col-lg-7 col-xl-8">
+                                <div class="mb-4">
+                                    {% for key, data in user_level_rating.items() %}
+                                    <div class="row {% if not data.points %}opacity-25{% endif %}">
+                                        <div class="col-2 text-center text{{data.bg}}">
+                                            <i class="{{data.css}}"></i>
+                                        </div>
+                                        <div class="col-10">
+                                            <h6>{{ data.level|safe }} </h6>
+                                            <div class="progress" role="progressbar" aria-label="Success example"
+                                                aria-valuenow="{{data.points|int}}" aria-valuemin="0"
+                                                aria-valuemax="100">
+                                                <div class="progress-bar bg{{data.bg}}"
+                                                    style="width:{{data.points|int}}%">{{data.points|int}} %</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-lg-5 col-xl-4">
+                                <div class="alert alert-warning text-center">
+                                    <h5>Всього балів</h5>
+                                    <h4>
+                                        {% for b in basket.points %}
+                                        <span class="badge text-bg-info">{{b}}</span>
+                                        {% endfor %}
+                                    </h4>
+                                    <h5>Потрачено</h5>
+                                    <h4>
+                                        {% for b in basket.points_spent %}
+                                        <span class="badge text-bg-danger">{{b}}</span>
+                                        {% endfor %}
+                                    </h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Goods card -->
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-warning-subtle">
+                <h5>Кошик</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    {% for g in all_goods %}
+                    <div class="col-6 col-xs-6 col-sm-4 col-md-3 col-xl-2 col-xxl-2 mb-2">
+                        {% if avialable_points > g.price and not g.id in basket_goods %}
+                        <div class="pt-3 pb-3 goods-card" title="Натисніть, щоб купити продукт."
+                            data-goods-id="{{g.id}}"
+                            data-bs-toggle="modal" data-bs-target="#basketGoodsModal">
+                        {% elif g.id in basket_goods %}
+                        <div class="pt-3 pb-3 goods-card">
+                        {% else %}
+                        <div class="pt-3 pb-3 goods-card opacity-25">
+                        {% endif %}
+                            {% if g.id in basket_goods %}                                
+                            <i class="fa-solid fa-basket-shopping"></i>
+                            {% endif %}
+                            <img class="img-thumbnail"
+                                src="{{ url_for('static', filename='images/goods/')}}{{g.image}}.webp"
+                                alt="{{g.name}}">
+                            <h6 class="position-relative">
+                                {{g.name}}
+                                <span class="badge text-bg-secondary">{{g.price}}</span>
+                            </h6>
+                        </div>                            
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="card-footer text-body-secondary"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="basketGoodsModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h3 class="modal-title fs-5">Ви бажаєте купити:</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">                
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Відміна</button>
+                <button id="basketGoodsModalBuy" data-buy-goods-id="" type="button" class="btn btn-primary">Купити</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="body-bg-image body-bg-image-basket-user"></div>
+{% endblock %}

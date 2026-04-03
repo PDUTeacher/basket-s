@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+
+{% block nav %}
+<ul class="row text-center">
+    <li class="col"><a href="/">На головну</a></li>
+</ul>
+{% endblock %}
+
+{% block main %}
+<div class="row basket-user">
+    <div class="col-12">
+        <!-- Top card -->
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-6 col-md-2">
+                        <img src="{{ url_for('static', filename='images/user/') }}u-{{ user.id }}.png"
+                            alt="{{ user.id }}">
+                    </div>
+                    <div class="col-6 col-md-10">
+                        <div class="row">
+                            <div class="col-12 col-md-12 col-lg-9">
+                                <h3>{{ user.username }}</h3>
+                                <h5>БОС</h5>
+                                <div class="progress" role="progressbar" aria-label="Success example" aria-valuenow="2"
+                                    aria-valuemin="0" aria-valuemax="100">
+                                    <div class="progress-bar bg-success" style="width: 2%">2%</div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-12 col-lg-3">
+                                <h5>Бали</h5>
+                                <h4>
+                                    <span class="badge text-bg-secondary">0</span>
+                                    <span class="badge text-bg-secondary">0</span>
+                                    <span class="badge text-bg-secondary">0</span>
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title"></h5>
+                <p class="card-text"></p>
+            </div>
+        </div>        
+                
+    </div>
+</div>
+
+<div class="body-bg-image-user"></div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'layout.html' %}
+
+{% block main %}
+<div class="row justify-content-md-center">
+    <div class="col-8">
+        <h2>Форма реєстрації</h2>
+        <p class="alert alert-primary" role="alert">Заповніть необхідні поля</p>
+        <div class="card">
+            <div class="card-body">
+                <form name="add_user" method="post" action="/add_user">
+                    <div class="mb-3">
+                        <label for="InputName" class="form-label">Імя</label>
+                        <input type="text" class="form-control" name="username" id="InputName"
+                               aria-describedby="emailHelp" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="InputEmail" class="form-label">Електронна пошта</label>
+                        <input type="email" class="form-control" name="email" id="InputEmail"
+                               aria-describedby="emailHelp" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="InputPassword" class="form-label">Пароль</label>
+                        <input type="password" class="form-control" name="password" id="InputPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Зареєструватися</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock main %}

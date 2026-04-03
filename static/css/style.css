@@ -1,0 +1,224 @@
+html {
+    font-size: 1rem;
+}
+body {
+    position: relative;
+}
+
+/* --- nav --- */
+nav {
+    padding-top: 40px;
+    padding-bottom: 20px;
+}
+nav ul {
+    list-style: none;
+    padding: 0px;
+}
+nav a {
+text-decoration: none;
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 20px;
+    border-radius: 5px;
+    color: darkgreen;
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow: 0px 0px 10px green;
+}
+
+/* --- h1 --- */
+.basket-list h1 {
+    font-family: "Yuji Mai", serif;
+    font-style:normal;
+    font-weight: 500;
+    font-size: 7rem;
+    text-shadow: 0 0 10px white;
+    font-weight: bold;
+    position: relative;
+    z-index: 1;
+    padding-bottom: 100px;
+    margin-top: 100px;
+    transition: 0.5s transform;
+}
+.basket-list h1::before {
+    content:"Кошик";
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    color: white;
+    z-index: -1;
+    text-align: center;
+    width: 100%;
+    opacity: 0.7;
+}
+.basket-list h1::after {
+    content:"Кошик";
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    color: green;
+    z-index: -2;
+    text-align: center;
+    width: 100%;
+    opacity: 0.7;
+}
+.basket-list h1:hover {
+    transform: rotate(1deg);
+}
+.p-404 h1{
+    font-size: 7rem;
+    padding-bottom: 50px;
+}
+
+
+/* --- main --- */
+.card-user {
+    text-decoration: none;
+    color: black;
+}
+.card-user > div {
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.6);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    transition: 0.5s transform,
+                0.5s background-color;
+}
+.card-user > div:hover {
+    background-color: white;
+    transform: scale(1.1);
+}
+.card-user img {
+    width: 100%;
+    border-radius: 5%;
+}
+.card-user-image {
+    min-height: 150px;
+    border-radius: 5%;
+    background-color: rgba(1,1,1,0.8);
+}
+.card-user h3 {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  text-shadow: 1px 1px 1px white;
+  min-height: 70px;
+}
+.card-user-options {
+    background-color: white;
+    padding: 5px;
+    border-radius: 5%;
+}
+
+/* --- basket-user --- */
+.basket-user .card-body img {
+
+}
+.basket-user .card-body .text-center > i {
+    font-size: 2rem;
+}
+.basket-user .card {  
+    background-color: rgba(255, 255, 255, 0.85);
+}
+.card-body .goods-card {
+    cursor: pointer; 
+    border-radius: 5px;
+}
+.card-body .goods-card:hover {
+    box-shadow: 0px 0px 4px 1px rgba(1,111,1,0.2); 
+    background-color: white;
+ }
+ .basket-user .card-body .goods-card {
+    position: relative;
+ }
+ .basket-user .card-body .goods-card i {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+ }
+/* --- footer --- */
+footer p {
+    padding-top:100px;
+}
+
+/* --- winter --- */
+.body-bg-image-list{
+    background-image: url("../images/bg-body-field.jpg");
+}
+.body-bg-image-winter-0{
+    background-image: url("../images/bg-winter-0.webp");
+}
+.body-bg-image-winter-1{
+    background-image: url("../images/bg-winter-1.webp");
+}
+.body-bg-image-winter-2{
+    background-image: url("../images/bg-winter-2.webp");
+}
+.body-bg-image-winter-3{
+    background-image: url("../images/bg-winter-3.webp");
+}
+.body-bg-image-winter-4{
+    background-image: url("../images/bg-winter-4.webp");
+}
+.body-bg-image-winter-5{
+    background-image: url("../images/bg-winter-5.webp");
+}
+.body-bg-image-basket-user {
+    background-image: url("../images/bg-winter-user-basket-1.webp");
+}
+
+.body-bg-image-login{
+    background-image: url("../images/bg-login.webp");
+}
+
+.body-bg-image {
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: fixed;
+    left: 0px;
+    top: 0px;
+    height: 100vh;
+    width: 100%;
+    z-index: -1;
+}
+
+/* --- login --- */
+.login-page .card{
+    padding:20px;
+    background-color: rgba(255, 255, 255, 0.8);
+}
+.login-page label{
+    margin-bottom: 5px;
+    margin-top: 10px;
+}
+.login-page .btn-submit{
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+.btn-submit button{
+    min-width:200px;
+}
+.login-page hr{
+    color: green;
+}
+
+
+/* --- MEDIA --- */
+@media (max-width: 768px) {
+    nav ul {
+        justify-content: center;
+    }
+}
+@media (max-width: 680px) {
+    html {
+        font-size: 1.2rem;
+    }
+    h1{
+        font-size: 3rem;
+    }
+}
+@media (max-width: 576px) {
+   main .col {
+        width: 80%;
+        margin: auto;
+    }
+}
